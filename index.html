@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- v5.2 build alignment padding xxxxxxxxxxxx -->
+<!-- v5.3 build alignment padding xxxxxxxxxxxxxxxxxxxxxxx -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -434,13 +434,13 @@
         </div>
       </div>
 
-      <!-- 解答解説ブロック（デフォルト：開く） -->
+      <!-- 解答解説ブロック（デフォルト：閉じる） -->
       <div class="exp-official" id="exp-official-block">
-        <div class="exp-official-header open" id="exp-official-header" onclick="toggleExpOfficial()">
+        <div class="exp-official-header" id="exp-official-header" onclick="toggleExpOfficial()">
           <span class="exp-official-title"><i class="ti ti-book-2"></i>解答解説</span>
           <i class="ti ti-chevron-right exp-official-arrow"></i>
         </div>
-        <div class="exp-official-body open" id="exp-official-body">
+        <div class="exp-official-body" id="exp-official-body">
           <div class="exp-choices-table" id="exp-choices-table"></div>
           <div class="exp-divider"></div>
           <div class="exp-text" id="exp-text"></div>
@@ -723,6 +723,12 @@
     </div>
     <div class="modal-body">
       <div class="changelog-item">
+        <div class="changelog-version">v5.3 <span>2026年</span></div>
+        <ul>
+          <li>解答直後は解説欄を閉じた状態で表示するよう変更（見たい人が開いて確認する形に）</li>
+        </ul>
+      </div>
+            <div class="changelog-item">
         <div class="changelog-version">v5.2 <span>2026年</span></div>
         <ul>
           <li>問題文の文字化け2か所を修正（第31回・第23回）</li>
@@ -1873,7 +1879,7 @@ function toggleTheme() {
 }
 
 // ===== 更新履歴モーダル =====
-const APP_VERSION = 'v5.2';
+const APP_VERSION = 'v5.3';
 
 function checkVersionAndShowChangelog() {
   const lastSeen = localStorage.getItem('acupuncture_last_version');
@@ -1953,17 +1959,11 @@ function showExplanation(q, isCorrect, correctLabel) {
   const expText = q.exp || '（解説なし）';
   document.getElementById('exp-text').textContent = expText;
 
-  // 解答解説ブロックの表示制御（解説なしなら折りたたむ）
-  const hasExp = q.exp && q.exp.trim();
+  // 解答解説ブロックは解答直後つねに閉じた状態で表示する（見たい人が開く）
   const officialBody = document.getElementById('exp-official-body');
   const officialHeader = document.getElementById('exp-official-header');
-  if (hasExp) {
-    officialBody.classList.add('open');
-    officialHeader.classList.add('open');
-  } else {
-    officialBody.classList.remove('open');
-    officialHeader.classList.remove('open');
-  }
+  officialBody.classList.remove('open');
+  officialHeader.classList.remove('open');
 
   // メモエリア
   document.getElementById('exp-textarea').value = userNote;
