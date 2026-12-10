@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- v5.4 build alignment padding xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -->
+<!-- v5.5 build alignment padding x -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -191,17 +191,18 @@
     .exp-saved-badge { font-size: 11px; color: var(--green); display: flex; align-items: center; gap: 3px; }
     .exp-saved-badge { font-size: 11px; color: var(--green); display: flex; align-items: center; gap: 3px; }
     .note-indicator { font-size: 11px; color: var(--green); margin-left: 6px; }
-    .result-session-info { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 10px 16px; margin-bottom: 1rem; font-size: 12px; color: var(--text-secondary); line-height: 1.8; }
-    .result-session-info .session-date { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-    .result-session-info .session-mode { color: var(--green); font-weight: 600; }
-    .result-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 2.5rem; text-align: center; margin-bottom: 1.5rem; }
-    .result-score { font-size: 56px; font-weight: 700; color: var(--green); line-height: 1; }
-    .result-label { font-size: 14px; color: var(--text-secondary); margin-top: 8px; }
-    .result-grade { font-size: 18px; font-weight: 600; margin-top: 1rem; color: var(--text); }
+    .result-session-info { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 1rem; line-height: 1.7; }
+    .result-session-info .session-date { font-size: 16px; font-weight: 700; color: var(--text); }
+    .result-session-info .session-mode { font-size: 14px; font-weight: 500; color: var(--text-secondary); margin-top: 2px; }
+    .result-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem 1.25rem; text-align: center; margin-bottom: 1.25rem; }
+    .result-score { font-size: 44px; font-weight: 700; color: var(--green); line-height: 1; }
+    .result-label { font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
+    .result-grade { font-size: 17px; font-weight: 600; margin-top: 0.75rem; color: var(--text); }
+    @media (max-width: 480px) { .result-score { font-size: 40px; } .result-card { padding: 1.5rem 1rem; } .result-session-info .session-date { font-size: 15px; } }
     .stats-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 1.5rem; }
     @media (max-width: 480px) { .result-action-row { flex-direction: column; } .result-action-row .btn-primary, .result-action-row .btn-outline { width: 100%; justify-content: center; } }
-    .stat-card { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 14px; text-align: center; }
-    .stat-card .val { font-size: 22px; font-weight: 700; color: var(--text); }
+    .stat-card { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 12px; text-align: center; }
+    .stat-card .val { font-size: 24px; font-weight: 700; color: var(--text); }
     .stat-card .lbl { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
     .progress-banner { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 10px 16px; margin-bottom: 1rem; font-size: 12px; color: var(--text-secondary); }
     .progress-banner-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
@@ -523,7 +524,7 @@
     <div id="bookmark-list-container"></div>
   </div>
 <div id="screen-result" class="screen hidden">
-    <div id="res-session-info" style="font-size:12px;color:var(--text-tertiary);margin-bottom:1rem;padding:10px 14px;background:var(--bg-secondary);border-radius:var(--radius-md);line-height:1.8;"></div>
+    <div id="res-session-info" class="result-session-info"></div>
     <div class="result-card">
       <div class="result-score" id="res-score"></div>
       <div class="result-label">正解率</div>
@@ -723,6 +724,12 @@
     </div>
     <div class="modal-body">
       <div class="changelog-item">
+        <div class="changelog-version">v5.5 <span>2026年</span></div>
+        <ul>
+          <li>結果画面のバランスを調整（日付・演習内容の表示を大きく、正解率は少し小さく）</li>
+        </ul>
+      </div>
+            <div class="changelog-item">
         <div class="changelog-version">v5.4 <span>2026年</span></div>
         <ul>
           <li>一度解答した問題は、その回の演習中は再解答できないよう固定（前へ・次へで戻っても解答済みの状態を保持）</li>
@@ -1885,7 +1892,7 @@ function toggleTheme() {
 }
 
 // ===== 更新履歴モーダル =====
-const APP_VERSION = 'v5.4';
+const APP_VERSION = 'v5.5';
 
 function checkVersionAndShowChangelog() {
   const lastSeen = localStorage.getItem('acupuncture_last_version');
@@ -2345,8 +2352,8 @@ function showResult() {
   const info = document.getElementById('res-session-info');
   if (info) {
     info.innerHTML =
-      '<span style="font-weight:600;color:var(--text);">📅 ' + dateStr + '</span><br>' +
-      '📝 ' + (quizMode || '演習');
+      '<div class="session-date">📅 ' + dateStr + '</div>' +
+      '<div class="session-mode">📝 ' + (quizMode || '演習') + '</div>';
   }
   const grades = [[90,'優秀！合格圏内です'],[70,'良好。あと少しで合格ラインです'],[50,'もう少し頑張りましょう'],[0,'基礎から見直しましょう']];
   document.getElementById('res-grade').textContent = grades.find(([t]) => pct >= t)[1];
