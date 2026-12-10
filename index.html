@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- v5.3 build alignment padding xxxxxxxxxxxxxxxxxxxxxxx -->
+<!-- v5.4 build alignment padding xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -723,6 +723,12 @@
     </div>
     <div class="modal-body">
       <div class="changelog-item">
+        <div class="changelog-version">v5.4 <span>2026年</span></div>
+        <ul>
+          <li>一度解答した問題は、その回の演習中は再解答できないよう固定（前へ・次へで戻っても解答済みの状態を保持）</li>
+        </ul>
+      </div>
+            <div class="changelog-item">
         <div class="changelog-version">v5.3 <span>2026年</span></div>
         <ul>
           <li>解答直後は解説欄を閉じた状態で表示するよう変更（見たい人が開いて確認する形に）</li>
@@ -1879,7 +1885,7 @@ function toggleTheme() {
 }
 
 // ===== 更新履歴モーダル =====
-const APP_VERSION = 'v5.3';
+const APP_VERSION = 'v5.4';
 
 function checkVersionAndShowChangelog() {
   const lastSeen = localStorage.getItem('acupuncture_last_version');
@@ -2239,6 +2245,8 @@ function renderQuestion() {
 
 function answer(idx) {
   if (answered) return;
+  // 解答済みの問題は固定し、記録の上書きや試行回数の水増しを防ぐ
+  if (answerHistory[current] !== undefined) return;
   answered = true;
   totalAttempts++;
   const btns = document.querySelectorAll('.choice-btn');
@@ -2313,6 +2321,10 @@ function nextQuestion() {
   current++;
   if (current >= quizSet.length) { showResult(); return; }
   renderQuestion();
+  // 回答済みの問題に戻った場合は解答状態を復元し、その回の演習中は再解答できないよう固定する
+  if (answerHistory[current] !== undefined) {
+    restoreAnswer(current);
+  }
 }
 
 function showResult() {
