@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- v5.5 build alignment padding x -->
+<!-- v5.6 build alignment padding x -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1120,6 +1120,7 @@ function showBookmarkScreen() {
   });
 
   let html2 = `<div style="font-size:12px;color:var(--text-tertiary);margin-bottom:12px;">全 ${keys.length} 問保存済み</div>`;
+  html2 += `<div style="margin-bottom:1rem;"><button class="btn-bookmark-mode" onclick="showBookmarkAll()"><i class="ti ti-list-details"></i>まとめて見る（全${keys.length}問）</button></div>`;
 
   for (let si = 0; si < subjects.length; si++) {
     const subj = subjects[si];
@@ -1151,6 +1152,59 @@ function showBookmarkScreen() {
   html2 += `<div style="margin-top:1rem;"><button class="btn-bookmark-mode" onclick="startBookmarkQuiz()"><i class="ti ti-player-play"></i>保存した問題で演習する（${keys.length}問）</button></div>`;
   container.innerHTML = html2;
   showScreen('bookmark');
+}
+
+
+function escBookmarkHtml(t) {
+  return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// 保存した問題を、1問ずつ開かずに全部まとめて表示する（問題・選択肢・正解・解説）
+function showBookmarkAll() {
+  const keys = Object.keys(bookmarks);
+  const container = document.getElementById('bookmark-list-container');
+  if (keys.length === 0) { showBookmarkScreen(); return; }
+
+  // 一覧と同じ並び（科目の定義順→回次順）
+  const items = keys.map(key => ({ key, b: bookmarks[key], q: resolveBookmarkedQuestion(bookmarks[key]) }))
+    .filter(it => it.q);
+  items.sort((x, y) => {
+    const ai = SUBJECT_ORDER.indexOf(x.q.subject || '');
+    const bi = SUBJECT_ORDER.indexOf(y.q.subject || '');
+    const ao = ai === -1 ? 999 : ai, bo = bi === -1 ? 999 : bi;
+    if (ao !== bo) return ao - bo;
+    return Number(x.q.round||0) - Number(y.q.round||0);
+  });
+
+  let html2 = `<div style="font-size:12px;color:var(--text-tertiary);margin-bottom:12px;">保存した問題 全 ${items.length} 問（まとめて表示）</div>`;
+  html2 += `<div style="margin-bottom:1rem;"><button class="btn-bookmark-mode" onclick="showBookmarkScreen()"><i class="ti ti-arrow-left"></i>一覧に戻る</button></div>`;
+  if (items.length < keys.length) {
+    html2 += `<div style="font-size:12px;color:var(--text-tertiary);margin-bottom:12px;">※ ${keys.length - items.length} 問は現在の問題データで見つからないため表示していません。</div>`;
+  }
+
+  items.forEach((it, idx) => {
+    const q = it.q;
+    html2 += `<div style="background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:12px;">`;
+    html2 += `<div style="font-size:11px;color:var(--text-tertiary);margin-bottom:6px;">${idx+1} / ${items.length}　${escBookmarkHtml(q.subject||'')}${q.round ? '　第'+escBookmarkHtml(q.round)+'回' : ''}</div>`;
+    html2 += `<div style="font-size:14px;font-weight:600;color:var(--text);line-height:1.6;margin-bottom:10px;">${escBookmarkHtml(q.q)}</div>`;
+    (q.choices || []).forEach((c, i) => {
+      const isAns = i === q.ans;
+      html2 += `<div class="exp-choice-row${isAns ? ' is-correct' : ''}"><span class="exp-choice-num">${i+1}．</span><span class="exp-choice-text">${escBookmarkHtml(c)}${isAns ? ' ✓' : ''}</span></div>`;
+    });
+    if (q.exp) {
+      html2 += `<details style="margin-top:10px;"><summary style="font-size:13px;font-weight:600;color:var(--text);cursor:pointer;">解答解説</summary><div class="exp-text" style="margin-top:8px;">${escBookmarkHtml(q.exp)}</div></details>`;
+    }
+    const note = userNotes[it.key];
+    if (note) {
+      html2 += `<div class="detail-exp" style="margin-top:10px;margin-bottom:0;">${escBookmarkHtml(note)}</div>`;
+    }
+    html2 += `</div>`;
+  });
+
+  html2 += `<div style="margin-top:1rem;"><button class="btn-bookmark-mode" onclick="startBookmarkQuiz()"><i class="ti ti-player-play"></i>保存した問題で演習する（${items.length}問）</button></div>`;
+  container.innerHTML = html2;
+  showScreen('bookmark');
+  window.scrollTo(0, 0);
 }
 
 function toggleFolder(id, btn) {
@@ -1892,7 +1946,7 @@ function toggleTheme() {
 }
 
 // ===== 更新履歴モーダル =====
-const APP_VERSION = 'v5.5';
+const APP_VERSION = 'v5.6';
 
 function checkVersionAndShowChangelog() {
   const lastSeen = localStorage.getItem('acupuncture_last_version');
@@ -1911,6 +1965,15 @@ function closeGuide() {
 }
 
 function showChangelog(isAuto) {
+  // v5.6の更新履歴（データより前のバイト長を変えないためJSで差し込む）
+  const body56 = document.querySelector('#modal-overlay .modal-body');
+  if (body56 && !body56.querySelector('.changelog-v56')) {
+    const item56 = document.createElement('div');
+    item56.className = 'changelog-item changelog-v56';
+    item56.innerHTML = '<div class="changelog-version">v5.6 <span>2026年</span></div><ul><li>保存した問題を「まとめて見る」で全問まとめて表示できるよう追加（問題・選択肢・正解・解説をスクロールで確認）</li></ul>';
+    body56.insertBefore(item56, body56.firstChild);
+  }
+
   const modal = document.getElementById('modal-overlay');
   modal.classList.remove('hidden');
   // 自動表示時は最新バージョンをハイライト
