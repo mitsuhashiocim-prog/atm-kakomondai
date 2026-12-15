@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- v5.6 build alignment padding x -->
+<!-- v5.7 build alignment padding xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -43,7 +43,7 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .screen { animation: fadeIn 0.3s ease; }
     .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 0.5px solid var(--border); }
-    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .logo i { font-size: 20px; color: var(--green); }
     .logo-title { font-size: 15px; font-weight: 600; color: var(--text); }
     .logo-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
@@ -55,7 +55,6 @@
     .stat { font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 4px; }
     .stat b { color: var(--text); font-weight: 600; }
     .section-title { font-size: 12px; color: var(--text-tertiary); margin-bottom: 10px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
-    .info-banner { background: var(--green-light); border-radius: var(--radius-md); padding: 11px 16px; margin-bottom: 1.5rem; font-size: 13px; color: var(--green-mid); display: flex; align-items: center; gap: 8px; }
     .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.5rem; }
     @media (max-width: 480px) { .tag-row { flex-wrap: wrap; } .tag { padding: 6px 14px; font-size: 13px; } }
     .tag { font-size: 12px; padding: 5px 13px; border-radius: 999px; border: 0.5px solid var(--border-mid); cursor: pointer; color: var(--text-secondary); background: var(--bg); transition: all 0.15s; }
@@ -208,10 +207,33 @@
     .progress-banner-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .progress-banner-label { font-size: 12px; color: var(--text-secondary); }
     .progress-banner-val { font-size: 12px; font-weight: 600; color: var(--green); }
+    .study-calendar { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 1.2rem; }
+    .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .cal-title { font-size: 14px; font-weight: 700; color: var(--text); }
+    .cal-nav { display: flex; gap: 6px; }
+    .cal-nav button { border: 0.5px solid var(--border-mid); background: var(--bg); color: var(--text-secondary); border-radius: 6px; width: 28px; height: 28px; cursor: pointer; font-size: 15px; line-height: 1; }
+    .cal-summary { font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; }
+    .cal-summary b { color: var(--text); }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-dow { text-align: center; font-size: 11px; color: var(--text-tertiary); padding: 2px 0; }
+    .cal-dow.sun { color: #D85A30; }
+    .cal-dow.sat { color: #378ADD; }
+    .cal-cell { text-align: center; border-radius: 6px; padding: 5px 0 4px; cursor: pointer; background: var(--bg); }
+    .cal-cell .cal-day { font-size: 12px; color: var(--text); line-height: 1.25; }
+    .cal-cell .cal-count { font-size: 10px; color: var(--text-secondary); line-height: 1.25; min-height: 13px; }
+    .cal-cell.empty { background: transparent; cursor: default; }
+    .cal-cell.lv1 { background: #CDEBDD; }
+    .cal-cell.lv2 { background: #7FCBA8; }
+    .cal-cell.lv3 { background: #1D9E75; }
+    .cal-cell.lv3 .cal-day, .cal-cell.lv3 .cal-count { color: #fff; }
+    [data-theme="dark"] .cal-cell.lv1 { background: #14402f; }
+    [data-theme="dark"] .cal-cell.lv2 { background: #1a6b4a; }
+    .cal-cell.today { outline: 2px solid var(--green); outline-offset: -2px; }
+    .cal-cell.selected { outline: 2px solid var(--text-secondary); outline-offset: -2px; }
+    .cal-detail { font-size: 12px; color: var(--text-secondary); margin-top: 8px; min-height: 16px; }
+    .cal-detail b { color: var(--text); }
     .progress-bar-outer { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
     .progress-bar-inner { height: 100%; background: var(--green); border-radius: 3px; transition: width 0.4s ease; }
-    .stats-banner { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 10px 16px; margin-bottom: 1.2rem; font-size: 12px; color: var(--text-secondary); display: flex; gap: 16px; flex-wrap: wrap; }
-    .stats-banner span b { color: var(--text); }
     .bookmark-section { margin-bottom: 8px; }
     .bookmark-folder { width: 100%; background: var(--bg-secondary); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 12px 16px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-family: inherit; transition: background 0.15s; }
     .bookmark-folder:hover { background: var(--bg-tertiary); }
@@ -322,7 +344,7 @@
 <body>
 <div id="app">
   <div class="header">
-    <div class="logo">
+    <div class="logo" onclick="logoHome()" title="ホームへ戻る">
       <i class="ti ti-needle"></i>
       <div>
         <div class="logo-title">鍼灸国家試験過去問</div>
@@ -333,7 +355,7 @@
     <div class="stats-bar">
       <div class="stats-bar-row">
         <div class="stat"><i class="ti ti-database" style="font-size:14px"></i><b id="hdr-total">0</b>問</div>
-        <div class="stat"><i class="ti ti-check" style="font-size:14px"></i><b id="hdr-rate">―</b></div>
+        <div class="stat" title="今回の演習の正解率"><i class="ti ti-check" style="font-size:14px"></i>今回 <b id="hdr-rate">―</b></div>
       </div>
       <div class="stats-bar-row">
         <button class="icon-btn" onclick="showSearchScreen()" title="問題を検索"><i class="ti ti-search"></i></button>
@@ -361,10 +383,6 @@
         <span class="countdown-unit">日</span>
       </div>
       <div class="countdown-date">2027年2月28日（日）</div>
-    </div>
-    <div class="info-banner">
-      <i class="ti ti-circle-check" style="font-size:16px"></i>
-      問題データが読み込まれています（<span id="loaded-count"></span>問）
     </div>
     <div style="margin-bottom:1.5rem;">
       <div class="section-title">回次別に全問解く</div>
@@ -395,8 +413,8 @@
         <i class="ti ti-player-play"></i>演習開始
       </button>
     </div>
-<div id="stats-banner" class="stats-banner hidden"></div>
     <div id="progress-banner" class="progress-banner hidden"></div>
+    <div id="study-calendar" class="study-calendar"></div>
     <div class="divider">その他のモード</div>
     <div class="mode-grid">
       <button class="mode-card exam" onclick="startExamMode()">
@@ -933,14 +951,16 @@ let statsDB = {};
 function init() {
   initTheme();
   updateCountdown();
-  questions = QUIZ_DATA.map((d, i) => ({subject:d.s, q:d.q, choices:d.c, ans:d.a, exp:d.e, round:d.r||'', extra:false, uid:'M'+i}));
-  extraQuestions = EXTRA_DATA.map((d, i) => ({subject:d.s, q:d.q, choices:d.c, ans:d.a, exp:d.e, round:d.r||'', extra:true, uid:'E'+i}));
+  questions = QUIZ_DATA.map((d, i) => ({subject:d.s, q:d.q, choices:d.c, ans:d.a, a2:d.a2, exp:d.e, round:d.r||'', extra:false, uid:'M'+i}));
+  extraQuestions = EXTRA_DATA.map((d, i) => ({subject:d.s, q:d.q, choices:d.c, ans:d.a, a2:d.a2, exp:d.e, round:d.r||'', extra:true, uid:'E'+i}));
   loadStatsDB();
+  loadDailyDB();
   loadBookmarks();
   loadUserNotes();
   migrateBookmarks(); // 旧bookmarksを新形式に変換
   migrateNotes();      // 旧メモキーを新形式に変換
   updateStatsBanner();
+  renderStudyCalendar();
   updateWeakDesc();
   updateBookmarkDesc();
   allSubjects = [...new Set(questions.map(q => q.subject))];
@@ -949,7 +969,6 @@ function init() {
   extraRounds = [...new Set(extraQuestions.map(q => q.round).filter(r => r))].sort((a,b) => Number(a)-Number(b));
   selectedRounds = new Set();
   renderRoundTags();
-  document.getElementById('loaded-count').textContent = questions.length;
   document.getElementById('hdr-total').textContent = questions.length;
   const defVal = Math.min(10, questions.length);
   document.getElementById('num-q').max = Math.min(questions.length, 300);
@@ -1946,7 +1965,7 @@ function toggleTheme() {
 }
 
 // ===== 更新履歴モーダル =====
-const APP_VERSION = 'v5.6';
+const APP_VERSION = 'v5.7';
 
 function checkVersionAndShowChangelog() {
   const lastSeen = localStorage.getItem('acupuncture_last_version');
@@ -1972,6 +1991,12 @@ function showChangelog(isAuto) {
     item56.className = 'changelog-item changelog-v56';
     item56.innerHTML = '<div class="changelog-version">v5.6 <span>2026年</span></div><ul><li>保存した問題を「まとめて見る」で全問まとめて表示できるよう追加（問題・選択肢・正解・解説をスクロールで確認）</li></ul>';
     body56.insertBefore(item56, body56.firstChild);
+  }
+  if (body56 && !body56.querySelector('.changelog-v57')) {
+    const item57 = document.createElement('div');
+    item57.className = 'changelog-item changelog-v57';
+    item57.innerHTML = '<div class="changelog-version">v5.7 <span>2026年</span></div><ul><li>ホームに学習カレンダーを追加（その日に解答した問題数をカレンダーで確認できます。記録はこのバージョンから開始）</li><li>左上のタイトルをタップするとホームへ戻れるよう追加</li><li>ホームの表示を整理（読み込み完了の表示を削除し、累計回答・正解率は学習カレンダーに統合）</li></ul>';
+    body56.insertBefore(item57, body56.firstChild);
   }
 
   const modal = document.getElementById('modal-overlay');
@@ -2129,6 +2154,83 @@ function saveStatsDB() {
   try { localStorage.setItem('acupuncture_stats', JSON.stringify(statsDB)); } catch(e) {}
 }
 
+// ===== 学習カレンダー（日ごとの解答記録） =====
+let dailyDB = {};
+let calYear = null, calMonth = null, calSelected = null;
+
+function loadDailyDB() {
+  try {
+    const saved = localStorage.getItem('acupuncture_daily');
+    dailyDB = saved ? JSON.parse(saved) : {};
+  } catch(e) { dailyDB = {}; }
+}
+function saveDailyDB() {
+  try { localStorage.setItem('acupuncture_daily', JSON.stringify(dailyDB)); } catch(e) {}
+}
+function dailyKey(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function recordDaily(isCorrect) {
+  const key = dailyKey(new Date());
+  if (!dailyDB[key]) dailyDB[key] = { answered: 0, correct: 0 };
+  dailyDB[key].answered++;
+  if (isCorrect) dailyDB[key].correct++;
+  saveDailyDB();
+}
+function calMove(diff) {
+  calMonth += diff;
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  calSelected = null;
+  renderStudyCalendar();
+}
+function calSelect(key) {
+  calSelected = key;
+  renderStudyCalendar();
+}
+function renderStudyCalendar() {
+  const el = document.getElementById('study-calendar');
+  if (!el) return;
+  const now = new Date();
+  if (calYear === null) { calYear = now.getFullYear(); calMonth = now.getMonth(); }
+  const todayKey = dailyKey(now);
+  const firstDow = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  let monthTotal = 0, studyDays = 0;
+  let cells = '';
+  ['日','月','火','水','木','金','土'].forEach((w, i) => {
+    cells += '<div class="cal-dow' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '">' + w + '</div>';
+  });
+  for (let i = 0; i < firstDow; i++) cells += '<div class="cal-cell empty"></div>';
+  for (let day = 1; day <= daysInMonth; day++) {
+    const key = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+    const rec = dailyDB[key];
+    const n = rec ? rec.answered : 0;
+    if (n > 0) { monthTotal += n; studyDays++; }
+    const lv = n >= 30 ? ' lv3' : n >= 10 ? ' lv2' : n >= 1 ? ' lv1' : '';
+    const cls = 'cal-cell' + lv + (key === todayKey ? ' today' : '') + (key === calSelected ? ' selected' : '');
+    cells += '<div class="' + cls + '" onclick="calSelect(\'' + key + '\')"><div class="cal-day">' + day + '</div><div class="cal-count">' + (n > 0 ? n + '問' : '') + '</div></div>';
+  }
+  const selKey = calSelected || todayKey;
+  const sel = dailyDB[selKey];
+  const selDate = new Date(selKey + 'T00:00:00');
+  const selLabel = (selKey === todayKey ? '今日（' : '') + (selDate.getMonth() + 1) + '月' + selDate.getDate() + '日' + (selKey === todayKey ? '）' : '');
+  const detail = sel && sel.answered > 0
+    ? selLabel + '：<b>' + sel.answered + '問</b>・正解<b>' + sel.correct + '問</b>（' + Math.round(sel.correct / sel.answered * 100) + '%）'
+    : selLabel + '：まだ解答していません';
+  const monthLabel = (calYear === now.getFullYear() && calMonth === now.getMonth()) ? '今月' : 'この月';
+  const statKeys = Object.keys(statsDB);
+  const cumTotal = statKeys.reduce((a, k) => a + statsDB[k].total, 0);
+  const cumCorrect = statKeys.reduce((a, k) => a + statsDB[k].correct, 0);
+  const cumLabel = cumTotal > 0 ? '・累計 <b>' + cumTotal + '問</b>（正解率' + Math.round(cumCorrect / cumTotal * 100) + '%）' : '';
+  el.innerHTML =
+    '<div class="cal-header"><div class="cal-title">📅 学習カレンダー　' + calYear + '年' + (calMonth + 1) + '月</div>' +
+    '<div class="cal-nav"><button onclick="calMove(-1)" aria-label="前月">‹</button><button onclick="calMove(1)" aria-label="次月">›</button></div></div>' +
+    '<div class="cal-summary">' + monthLabel + ' <b>' + monthTotal + '問</b>・学習 <b>' + studyDays + '日</b>' + cumLabel + '</div>' +
+    '<div class="cal-grid">' + cells + '</div>' +
+    '<div class="cal-detail">' + detail + '</div>';
+}
+
 function getStatKey(q) {
   // uidがあればuid基準、なければ科目+回次+問題文で識別
   return q.uid || (q.subject + '||' + (q.round || '') + '||' + q.q);
@@ -2140,6 +2242,7 @@ function recordStat(q, isCorrect) {
   statsDB[key].total++;
   if (isCorrect) statsDB[key].correct++;
   saveStatsDB();
+  recordDaily(isCorrect);
 }
 
 function getRate(q) {
@@ -2168,18 +2271,11 @@ function renderDifficulty(q) {
 function updateStatsBanner() {
   const keys = Object.keys(statsDB);
   if (keys.length === 0) {
-    document.getElementById('stats-banner').classList.add('hidden');
     document.getElementById('progress-banner').classList.add('hidden');
     return;
   }
-  const total = keys.reduce((a,k) => a + statsDB[k].total, 0);
-  const correct = keys.reduce((a,k) => a + statsDB[k].correct, 0);
-  const weak = keys.filter(k => statsDB[k].total > 0 && statsDB[k].correct/statsDB[k].total < 0.5).length;
-  const banner = document.getElementById('stats-banner');
-  banner.classList.remove('hidden');
-  banner.innerHTML = `<span>累計回答 <b>${total}</b>問</span><span>正解率 <b>${total>0?Math.round(correct/total*100):0}%</b></span><span>苦手問題 <b>${weak}</b>問</span>`;
 
-  // 進捗バナー（過去10年分の網羅率）
+  // 進捗バナー（過去10年分の網羅率）※累計回答・正解率は学習カレンダーの要約に統合、苦手問題数はモードカードに表示
   const mainTotal = questions.length;
   const attempted = questions.filter(q => statsDB[getStatKey(q)]).length;
   const pct = Math.round(attempted / mainTotal * 100);
@@ -2434,7 +2530,16 @@ function confirmHome() {
   }
 }
 
-function showHome() { showScreen('home'); }
+function showHome() { calYear = null; calMonth = null; calSelected = null; showScreen('home'); renderStudyCalendar(); }
+
+function logoHome() {
+  // 演習中はホームボタンと同じく確認＋進捗保存、それ以外はそのままホームへ
+  if (!document.getElementById('screen-quiz').classList.contains('hidden')) {
+    confirmHome();
+  } else {
+    showHome();
+  }
+}
 
 function showScreen(name) {
   ['home','quiz','result','bookmark','search','toc'].forEach(s => document.getElementById('screen-' + s).classList.add('hidden'));
