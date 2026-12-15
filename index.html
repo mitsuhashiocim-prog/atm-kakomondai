@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- v6.1 build alignment padding xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -->
+<!-- v6.2 build alignment padding xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1986,7 +1986,7 @@ function toggleTheme() {
 }
 
 // ===== 更新履歴モーダル =====
-const APP_VERSION = 'v6.1';
+const APP_VERSION = 'v6.2';
 
 function checkVersionAndShowChangelog() {
   const lastSeen = localStorage.getItem('acupuncture_last_version');
@@ -2467,10 +2467,8 @@ function answer(idx) {
     if (isAns) { b.classList.add('correct'); if (!correctLabel) correctLabel = LABELS[i]; }
     else if (i === idx) b.classList.add('wrong');
   });
-  // 複数正解の場合は正解の選択肢をすべて表示
-  if (ansIndices(q).length > 1) {
-    correctLabel = ansIndices(q).map(i => q.choices[i]).join('・');
-  }
+  // 正解は番号ではなく選択肢名で表示（シャッフルと解説の番号の食い違いを避ける）
+  correctLabel = ansIndices(q).map(i => q.choices[i]).join('・');
   // 初回回答のみ統計に記録
   if (answerHistory[current] === undefined) {
     if (isCorrect) { correct++; totalCorrect++; }
