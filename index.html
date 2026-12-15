@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- v6.0 build alignment padding x -->
+<!-- v6.1 build alignment padding xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -168,6 +168,9 @@
     .exp-official-body { display: none; padding: 12px 14px; border-top: 0.5px solid var(--border); }
     .exp-official-body.open { display: block; }
     .exp-choices-table { margin-bottom: 10px; display: grid; gap: 4px; }
+    .exp-original-box { border: 1.5px solid var(--green); background: var(--green-light); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+    .exp-original-label { font-size: 11px; color: var(--text-sub); margin-bottom: 6px; }
+    .exp-original-box .exp-choices-table { margin-bottom: 0; }
     .exp-choice-row { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; padding: 4px 8px; border-radius: 6px; }
     .exp-choice-row.is-correct { background: var(--green-light); font-weight: 600; color: var(--green-mid); }
     .exp-choice-num { font-weight: 700; min-width: 18px; }
@@ -465,7 +468,10 @@
           <i class="ti ti-chevron-right exp-official-arrow"></i>
         </div>
         <div class="exp-official-body" id="exp-official-body">
-          <div class="exp-choices-table" id="exp-choices-table"></div>
+          <div class="exp-original-box">
+            <div class="exp-original-label">元の選択肢（解説の番号はこの順です）</div>
+            <div class="exp-choices-table" id="exp-choices-table"></div>
+          </div>
           <div class="exp-divider"></div>
           <div class="exp-text" id="exp-text"></div>
         </div>
@@ -1980,7 +1986,7 @@ function toggleTheme() {
 }
 
 // ===== 更新履歴モーダル =====
-const APP_VERSION = 'v6.0';
+const APP_VERSION = 'v6.1';
 
 function checkVersionAndShowChangelog() {
   const lastSeen = localStorage.getItem('acupuncture_last_version');
@@ -2001,12 +2007,6 @@ function closeGuide() {
 function showChangelog(isAuto) {
   // v5.6の更新履歴（データより前のバイト長を変えないためJSで差し込む）
   const body56 = document.querySelector('#modal-overlay .modal-body');
-  if (body56 && !body56.querySelector('.changelog-v60')) {
-    const item60 = document.createElement('div');
-    item60.className = 'changelog-item changelog-v60';
-    item60.innerHTML = '<div class="changelog-version">v6.0 <span>2026年</span></div><ul><li>第25〜34回の問題文・選択肢・正解を公式問題集PDFと全問照合して修正（誤字・選択肢の順序・科目分類を是正し、欠落していた6問を追加、重複を整理して全1,720問に）</li><li>解説を全問読み直して選択肢との対応・表記を統一</li></ul>';
-    body56.insertBefore(item60, body56.firstChild);
-  }
   if (body56 && !body56.querySelector('.changelog-v56')) {
     const item56 = document.createElement('div');
     item56.className = 'changelog-item changelog-v56';
@@ -2032,6 +2032,12 @@ function showChangelog(isAuto) {
     body56.insertBefore(item58, body56.firstChild);
   }
 
+  if (body56 && !body56.querySelector('.changelog-v60')) {
+    const item60 = document.createElement('div');
+    item60.className = 'changelog-item changelog-v60';
+    item60.innerHTML = '<div class="changelog-version">v6.0 <span>2026年</span></div><ul><li>第25〜34回の問題文・選択肢・正解を公式問題集PDFと全問照合して修正（誤字・選択肢の順序・科目分類を是正し、欠落していた6問を追加、重複を整理して全1,720問に）</li><li>解説を全問読み直して選択肢との対応・表記を統一</li></ul>';
+    body56.insertBefore(item60, body56.firstChild);
+  }
   const modal = document.getElementById('modal-overlay');
   modal.classList.remove('hidden');
   // 自動表示時は最新バージョンをハイライト
