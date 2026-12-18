@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- v6.2 build alignment padding xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -->
+<!-- v6.4 build alignment padding xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1063,7 +1063,7 @@ function renderSubjectTags() {
   const allTag = document.createElement('div');
   allTag.className = 'tag' + (selectedSubjects.size === allSubjects.length ? ' active' : '');
   allTag.textContent = 'すべて';
-  allTag.onclick = () => { selectedSubjects = new Set(allSubjects); renderSubjectTags(); };
+  allTag.onclick = () => { selectedSubjects = (selectedSubjects.size === allSubjects.length) ? new Set() : new Set(allSubjects); renderSubjectTags(); };
   row.appendChild(allTag);
   for (const s of allSubjects) {
     const t = document.createElement('div');
@@ -1986,7 +1986,7 @@ function toggleTheme() {
 }
 
 // ===== 更新履歴モーダル =====
-const APP_VERSION = 'v6.3';
+const APP_VERSION = 'v6.4';
 
 function checkVersionAndShowChangelog() {
   const lastSeen = localStorage.getItem('acupuncture_last_version');
@@ -2177,14 +2177,24 @@ function clearExpNote() {
 
 
 // ===== 初挑戦優先ソート =====
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// 重み付きランダム：未挑戦と低正答率を少し出やすくする（最大3倍）
 function sortPoolByPriority(pool) {
-  const untried  = pool.filter(q => getRate(q) === null).sort(() => Math.random() - 0.5);
-  const answered = pool.filter(q => getRate(q) !== null).sort((a, b) => {
-    const ra = getRate(a) ?? 0;
-    const rb = getRate(b) ?? 0;
-    return (ra - rb) + (Math.random() - 0.5) * 0.01;
-  });
-  return [...untried, ...answered];
+  return pool
+    .map(q => {
+      const r = getRate(q);
+      const w = (r === null) ? 3 : 1 + (1 - r) * 2;
+      return { q, key: Math.pow(Math.random(), 1 / w) };
+    })
+    .sort((a, b) => b.key - a.key)
+    .map(x => x.q);
 }
 
 // ===== 統計・難易度 =====
@@ -2391,7 +2401,7 @@ function startExamMode() {
   let pool = [];
   for (const cfg of EXAM_CONFIG) {
     const subj = questions.filter(q => q.subject === cfg.key);
-    const picked = sortPoolByPriority(subj).slice(0, Math.min(cfg.n, subj.length));
+    const picked = shuffleArray([...subj]).slice(0, Math.min(cfg.n, subj.length));
     pool = pool.concat(picked);
   }
   if (!pool.length) { alert('問題データが不足しています。'); return; }
