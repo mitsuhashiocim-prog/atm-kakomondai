@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- v6.4 build alignment padding xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -->
+<!-- v6.5 build alignment padding x -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -238,6 +238,22 @@
     [data-theme="dark"] .cal-cell.lv2 { background: #1a6b4a; }
     .cal-cell.today { outline: 2px solid var(--green); outline-offset: -2px; }
     .cal-cell.selected { outline: 2px solid var(--text-secondary); outline-offset: -2px; }
+    .cal-day-nav { border: 0.5px solid var(--border-mid); background: var(--bg); color: var(--text-secondary); border-radius: 6px; width: 24px; height: 24px; cursor: pointer; margin: 0 6px; }
+    .cal-q-summary { font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
+    .cal-q-list { margin-top: 8px; max-height: 320px; overflow-y: auto; }
+    .cal-q-folder { margin-top: 8px; }
+    .cal-q-folder summary { cursor: pointer; list-style: none; border: 1px solid var(--border-mid); border-radius: 10px; padding: 10px 12px; background: var(--bg); }
+    .cal-q-folder summary.cal-q-head { margin: 0; }
+    .cal-q-folder summary::-webkit-details-marker { display: none; }
+    .cal-q-folder summary::after { content: ' ▸'; }
+    .cal-q-folder[open] summary::after { content: ' ▾'; }
+    .cal-q-head { font-size: 12px; font-weight: 700; margin: 8px 0 4px; }
+    .cal-q-head.ng { color: #D64545; }
+    .cal-q-head.ok { color: #1D9E75; }
+    .cal-q-row { font-size: 12px; padding: 6px 0; cursor: pointer; border-bottom: 0.5px solid var(--border-mid); }
+    .cal-q-count { color: var(--text-tertiary); margin-left: 6px; white-space: nowrap; }
+    .cal-q-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .cal-q-subj { color: var(--text-secondary); margin-right: 6px; white-space: nowrap; }
     .cal-detail { font-size: 12px; color: var(--text-secondary); margin-top: 8px; min-height: 16px; }
     .cal-detail b { color: var(--text); }
     .progress-bar-outer { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
@@ -588,7 +604,7 @@
           <div class="guide-step-num">1</div>
           <div class="guide-step-body">
             <div class="guide-step-title"><i class="ti ti-tag"></i>科目を選ぶ</div>
-            <div class="guide-step-desc">「科目を選ぶ（過去10年分）」から演習したい科目をタップして選択します。複数選択可能です。<span class="guide-badge green">すべて</span>タグで全科目を一括選択できます。</div>
+            <div class="guide-step-desc">「科目を選ぶ（過去10年分）」から演習したい科目をタップして選択します。複数選択可能です。<span class="guide-badge green">すべて</span>タグで全科目を一括選択でき、もう一度タップすると全解除できます。</div>
           </div>
         </div>
         <div class="guide-step">
@@ -602,14 +618,14 @@
           <div class="guide-step-num">3</div>
           <div class="guide-step-body">
             <div class="guide-step-title"><i class="ti ti-player-play"></i>演習開始</div>
-            <div class="guide-step-desc">「演習開始」ボタンをタップすると、選んだ科目からランダムに出題されます。選択肢も毎回シャッフルされます。</div>
+            <div class="guide-step-desc">「演習開始」ボタンをタップすると、選んだ科目からランダムに出題されます（未挑戦・正解率の低い問題が少し出やすくなっています）。選択肢も毎回シャッフルされます。</div>
           </div>
         </div>
         <div class="guide-step">
           <div class="guide-step-num">4</div>
           <div class="guide-step-body">
             <div class="guide-step-title"><i class="ti ti-check"></i>解答・解説を確認</div>
-            <div class="guide-step-desc">1〜4の選択肢をタップして解答します。正誤・解説・難易度（★）・正解率が表示されます。解答後は「← 前へ」で前の問題に戻ることもできます。</div>
+            <div class="guide-step-desc">1〜4の選択肢をタップして解答します。正誤・解説・難易度（★）・正解率が表示されます。解説の冒頭には元の選択肢順が表示され、解説中の番号はその順に対応します。解答後は「← 前へ」で前の問題に戻ることもできます。</div>
           </div>
         </div>
       </div>
@@ -697,7 +713,14 @@
             <div class="guide-tip"><i class="ti ti-bulb"></i>メモはブラウザに保存されます。CSVを更新してもメモは消えません。ただし、ブラウザの「サイトデータを消去」「履歴・キャッシュの削除」を行うと消えますのでご注意ください。</div>
           </div>
         </div>
-        <div class="guide-step">
+                <div class="guide-step">
+          <div class="guide-step-num" style="background:#1D9E75">📅</div>
+          <div class="guide-step-body">
+            <div class="guide-step-title">学習カレンダー</div>
+            <div class="guide-step-desc">ホーム画面のカレンダーに、その日に解いた問題数が色で表示されます。日付をタップすると、その日に解いた問題を「✗ 不正解」「✓ 正解」のフォルダーで確認できます（科目順に表示）。問題文をタップすると、選択肢・解説・メモが開きます。前日・翌日ボタンで日をまたいで振り返ることもできます。</div>
+          </div>
+        </div>
+<div class="guide-step">
           <div class="guide-step-num">🌙</div>
           <div class="guide-step-body">
             <div class="guide-step-title"><i class="ti ti-moon"></i>ダークモード</div>
@@ -737,7 +760,7 @@
         <button class="btn-detail-bookmark" id="detail-bookmark-btn" onclick="toggleDetailBookmark()">
           <i class="ti ti-bookmark"></i>保存
         </button>
-        <button class="btn-detail-quiz" onclick="startFromDetail()">
+        <button class="btn-detail-quiz" id="btn-detail-quiz" onclick="startFromDetail()">
           <i class="ti ti-player-play"></i>この問題から演習
         </button>
       </div>
@@ -975,7 +998,7 @@ function init() {
   questions.sort((x, y) => (subjectOrder.indexOf(x.subject) - subjectOrder.indexOf(y.subject)) || ((parseInt(x.round) || 0) - (parseInt(y.round) || 0)));
   extraQuestions = EXTRA_DATA.map((d, i) => ({subject:d.s, q:d.q, choices:d.c, ans:d.a, a2:d.a2, as:d.as, exp:d.e, round:d.r||'', extra:true, uid:'E'+i}));
   loadStatsDB();
-  loadDailyDB();
+  loadDailyDB(); loadDailyLogDB();
   loadBookmarks();
   loadUserNotes();
   migrateBookmarks(); // 旧bookmarksを新形式に変換
@@ -1550,6 +1573,8 @@ function showDetail(idx, onStartCallback) {
   if (existingNote) badge.classList.remove('hidden');
   else badge.classList.add('hidden');
 
+  const dqBtn = document.getElementById('btn-detail-quiz');
+  if (dqBtn) dqBtn.style.display = '';
   document.getElementById('modal-detail').classList.remove('hidden');
 }
 
@@ -1594,6 +1619,8 @@ function getDifficultyStars(q) {
 
 function closeDetail() {
   document.getElementById('modal-detail').classList.add('hidden');
+  const list = document.getElementById('cal-q-list');
+  if (list) list.scrollTop = calListScroll;
 }
 
 function updateDetailBookmarkBtn() {
@@ -1986,7 +2013,7 @@ function toggleTheme() {
 }
 
 // ===== 更新履歴モーダル =====
-const APP_VERSION = 'v6.4';
+const APP_VERSION = 'v6.5';
 
 function checkVersionAndShowChangelog() {
   const lastSeen = localStorage.getItem('acupuncture_last_version');
@@ -2019,17 +2046,17 @@ function showChangelog(isAuto) {
     item57.innerHTML = '<div class="changelog-version">v5.7 <span>2026年</span></div><ul><li>ホームに学習カレンダーを追加（その日に解答した問題数をカレンダーで確認できます。記録はこのバージョンから開始）</li><li>左上のタイトルをタップするとホームへ戻れるよう追加</li><li>ホームの表示を整理（読み込み完了の表示を削除し、累計回答・正解率は学習カレンダーに統合）</li></ul>';
     body56.insertBefore(item57, body56.firstChild);
   }
-  if (body56 && !body56.querySelector('.changelog-v59')) {
-    const item59 = document.createElement('div');
-    item59.className = 'changelog-item changelog-v59';
-    item59.innerHTML = '<div class="changelog-version">v5.9 <span>2026年</span></div><ul><li>全1,721問の解説を改善（要点・選択肢別解説・補足の3層形式に統一し、定義・機序・鑑別・数値を充実）</li></ul>';
-    body56.insertBefore(item59, body56.firstChild);
-  }
   if (body56 && !body56.querySelector('.changelog-v58')) {
     const item58 = document.createElement('div');
     item58.className = 'changelog-item changelog-v58';
     item58.innerHTML = '<div class="changelog-version">v5.8 <span>2026年</span></div><ul><li>複数正解問題8問を追加（第25〜30回。公式に複数の選択肢が正解とされた問題で、どれを選んでも正解になります）</li><li>メイン問題数は1,721問になりました</li></ul>';
     body56.insertBefore(item58, body56.firstChild);
+  }
+  if (body56 && !body56.querySelector('.changelog-v59')) {
+    const item59 = document.createElement('div');
+    item59.className = 'changelog-item changelog-v59';
+    item59.innerHTML = '<div class="changelog-version">v5.9 <span>2026年</span></div><ul><li>全1,721問の解説を改善（要点・選択肢別解説・補足の3層形式に統一し、定義・機序・鑑別・数値を充実）</li></ul>';
+    body56.insertBefore(item59, body56.firstChild);
   }
 
   if (body56 && !body56.querySelector('.changelog-v60')) {
@@ -2038,11 +2065,35 @@ function showChangelog(isAuto) {
     item60.innerHTML = '<div class="changelog-version">v6.0 <span>2026年</span></div><ul><li>第25〜34回の問題文・選択肢・正解を公式問題集PDFと全問照合して修正（誤字・選択肢の順序・科目分類を是正し、欠落していた6問を追加、重複を整理して全1,720問に）</li><li>解説を全問読み直して選択肢との対応・表記を統一</li></ul>';
     body56.insertBefore(item60, body56.firstChild);
   }
+  if (body56 && !body56.querySelector('.changelog-v61')) {
+    const item61 = document.createElement('div');
+    item61.className = 'changelog-item changelog-v61';
+    item61.innerHTML = '<div class="changelog-version">v6.1 <span>2026年</span></div><ul><li>解説の冒頭に元の選択肢の順番と正解を表示（選択肢がシャッフルされても、解説の番号との対応が分かります）</li></ul>';
+    body56.insertBefore(item61, body56.firstChild);
+  }
+  if (body56 && !body56.querySelector('.changelog-v62')) {
+    const item62 = document.createElement('div');
+    item62.className = 'changelog-item changelog-v62';
+    item62.innerHTML = '<div class="changelog-version">v6.2 <span>2026年</span></div><ul><li>正誤バーに正解を選択肢の名前で表示するよう変更</li></ul>';
+    body56.insertBefore(item62, body56.firstChild);
+  }
   if (body56 && !body56.querySelector('.changelog-v63')) {
     const item63 = document.createElement('div');
     item63.className = 'changelog-item changelog-v63';
     item63.innerHTML = '<div class="changelog-version">v6.3 <span>2026年</span></div><ul><li>要確認としていた116問の解説を全件再検証し、条文・教科書と合わない解説と問題文の誤字を修正</li></ul>';
     body56.insertBefore(item63, body56.firstChild);
+  }
+  if (body56 && !body56.querySelector('.changelog-v64')) {
+    const item64 = document.createElement('div');
+    item64.className = 'changelog-item changelog-v64';
+    item64.innerHTML = '<div class="changelog-version">v6.4 <span>2026年</span></div><ul><li>科目選択の「すべて」で全科目の選択／解除を切り替えられるよう変更</li><li>問題の選別を変更（本番モードは完全ランダム、科目を選んで演習は未挑戦・正答率の低い問題が出やすい重み付きランダム）</li></ul>';
+    body56.insertBefore(item64, body56.firstChild);
+  }
+  if (body56 && !body56.querySelector('.changelog-v65')) {
+    const item65 = document.createElement('div');
+    item65.className = 'changelog-item changelog-v65';
+    item65.innerHTML = '<div class="changelog-version">v6.5 <span>2026年</span></div><ul><li>学習カレンダーで日付をタップすると、その日に解いた問題を不正解・正解に分け、国家試験の出題科目順に一覧表示（問題をタップすると問題文・選択肢・解説・メモを表示。前日・翌日への移動と科目別の不正解集計も追加。記録はこのバージョンから開始）</li></ul>';
+    body56.insertBefore(item65, body56.firstChild);
   }
   const modal = document.getElementById('modal-overlay');
   modal.classList.remove('hidden');
@@ -2232,6 +2283,64 @@ function recordDaily(isCorrect) {
   if (isCorrect) dailyDB[key].correct++;
   saveDailyDB();
 }
+// 日ごとに解いた問題の一覧（科目順・正誤別表示用）
+let dailyLogDB = {};
+function loadDailyLogDB() {
+  try {
+    const saved = localStorage.getItem('acupuncture_daily_log');
+    dailyLogDB = saved ? JSON.parse(saved) : {};
+  } catch(e) { dailyLogDB = {}; }
+}
+function recordDailyLog(q, isCorrect) {
+  const key = dailyKey(new Date());
+  if (!dailyLogDB[key]) dailyLogDB[key] = [];
+  dailyLogDB[key].push({ k: getStatKey(q), c: isCorrect ? 1 : 0 });
+  try { localStorage.setItem('acupuncture_daily_log', JSON.stringify(dailyLogDB)); } catch(e) {}
+}
+let calListScroll = 0;
+function showDayQuestionDetail(encKey) {
+  const list = document.getElementById('cal-q-list');
+  if (list) calListScroll = list.scrollTop;
+  const key = decodeURIComponent(encKey);
+  const q = [...questions, ...extraQuestions].find(x => getStatKey(x) === key);
+  if (!q) return;
+  currentSearchResults = [q];
+  showDetail(0);
+  const btn = document.getElementById('btn-detail-quiz');
+  if (btn) btn.style.display = 'none';
+}
+function renderDayQuestionList(selKey) {
+  const log = dailyLogDB[selKey] || [];
+  if (!log.length) return '';
+  const byKey = {};
+  [...questions, ...extraQuestions].forEach(q => { byKey[getStatKey(q)] = q; });
+  const agg = {};
+  log.forEach(e => {
+    if (!agg[e.k]) agg[e.k] = { total: 0, correct: 0, last: e.c };
+    agg[e.k].total++;
+    if (e.c) agg[e.k].correct++;
+    agg[e.k].last = e.c;
+  });
+  const items = Object.keys(agg).map(k => ({ q: byKey[k], c: agg[k].last, total: agg[k].total, correct: agg[k].correct })).filter(x => x.q);
+  const sortFn = (a, b) => {
+    const sa = SUBJECT_ORDER.indexOf(a.q.subject), sb = SUBJECT_ORDER.indexOf(b.q.subject);
+    if (sa !== sb) return (sa < 0 ? 99 : sa) - (sb < 0 ? 99 : sb);
+    return (parseInt(a.q.round) || 0) - (parseInt(b.q.round) || 0);
+  };
+  const row = x => '<div class="cal-q-row" onclick="showDayQuestionDetail(\'' + encodeURIComponent(getStatKey(x.q)) + '\')"><span class="cal-q-subj">' + x.q.subject + (x.q.round ? '・第' + x.q.round + '回' : '') + '</span><span class="cal-q-text">' + x.q.q + '</span>' + (x.total > 1 ? '<span class="cal-q-count">' + x.total + '回中' + x.correct + '回正解</span>' : '') + '</div>';
+  const ok = items.filter(x => x.c).sort(sortFn);
+  const ng = items.filter(x => !x.c).sort(sortFn);
+  let h = '';
+  if (ng.length) {
+    const bySubj = {};
+    ng.forEach(x => { bySubj[x.q.subject] = (bySubj[x.q.subject] || 0) + 1; });
+    const summary = SUBJECT_ORDER.filter(s => bySubj[s]).map(s => s + ' ' + bySubj[s] + '問').join('・');
+    h += '<div class="cal-q-summary">不正解の科目：' + summary + '</div>';
+  }
+  if (ng.length) h += '<details class="cal-q-folder"><summary class="cal-q-head ng">✗ 不正解 ' + ng.length + '問</summary>' + ng.map(row).join('') + '</details>';
+  if (ok.length) h += '<details class="cal-q-folder"><summary class="cal-q-head ok">✓ 正解 ' + ok.length + '問</summary>' + ok.map(row).join('') + '</details>';
+  return '<div class="cal-q-list" id="cal-q-list">' + h + '</div>';
+}
 function calMove(diff) {
   calMonth += diff;
   if (calMonth < 0) { calMonth = 11; calYear--; }
@@ -2241,6 +2350,14 @@ function calMove(diff) {
 }
 function calSelect(key) {
   calSelected = key;
+  renderStudyCalendar();
+}
+function calMoveDay(diff) {
+  const base = calSelected || dailyKey(new Date());
+  const d = new Date(base + 'T00:00:00');
+  d.setDate(d.getDate() + diff);
+  calSelected = dailyKey(d);
+  calYear = d.getFullYear(); calMonth = d.getMonth();
   renderStudyCalendar();
 }
 function renderStudyCalendar() {
@@ -2283,7 +2400,7 @@ function renderStudyCalendar() {
     '<div class="cal-nav"><button onclick="calMove(-1)" aria-label="前月">‹</button><button onclick="calMove(1)" aria-label="次月">›</button></div></div>' +
     '<div class="cal-summary">' + monthLabel + ' <b>' + monthTotal + '問</b>・学習 <b>' + studyDays + '日</b>' + cumLabel + '</div>' +
     '<div class="cal-grid">' + cells + '</div>' +
-    '<div class="cal-detail">' + detail + '</div>';
+    '<div class="cal-detail"><button class="cal-day-nav" onclick="calMoveDay(-1)" aria-label="前日">‹</button>' + detail + '<button class="cal-day-nav" onclick="calMoveDay(1)" aria-label="翌日">›</button></div>' + renderDayQuestionList(selKey);
 }
 
 function getStatKey(q) {
@@ -2298,6 +2415,7 @@ function recordStat(q, isCorrect) {
   if (isCorrect) statsDB[key].correct++;
   saveStatsDB();
   recordDaily(isCorrect);
+  recordDailyLog(q, isCorrect);
 }
 
 function getRate(q) {
