@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- v6.6 build alignment padding xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -->
+<!-- v6.7 build alignment padding xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -206,6 +206,20 @@
     .result-score { font-size: 44px; font-weight: 700; color: var(--green); line-height: 1; }
     .result-label { font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
     .result-grade { font-size: 17px; font-weight: 600; margin-top: 0.75rem; color: var(--text); }
+    .subj-table { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1rem 1.1rem; margin-bottom: 1.25rem; }
+    .subj-table-title { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .subj-table-note { font-size: 11px; color: var(--text-secondary); margin-bottom: 8px; }
+    .subj-group { font-size: 12px; font-weight: 700; color: var(--text-secondary); margin: 12px 0 4px; }
+    .subj-row { display: grid; grid-template-columns: 128px 1fr 76px; gap: 8px; align-items: center; padding: 5px 0; border-bottom: 0.5px solid var(--border); font-size: 12px; }
+    .subj-row:last-child { border-bottom: none; }
+    .subj-bar { position: relative; height: 10px; background: var(--bg-secondary); border-radius: 5px; overflow: hidden; }
+    .subj-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--green); }
+    .subj-bar-fill.low { background: #D97706; }
+    .subj-bar-line { position: absolute; left: 60%; top: 0; bottom: 0; width: 2px; background: var(--text); opacity: 0.45; }
+    .subj-score { text-align: right; white-space: nowrap; }
+    .subj-score.low { font-weight: 700; color: #B45309; }
+    @media (max-width: 480px) { .subj-row { grid-template-columns: 104px 1fr 68px; font-size: 11px; } }
+
     @media (max-width: 480px) { .result-score { font-size: 40px; } .result-card { padding: 1.5rem 1rem; } .result-session-info .session-date { font-size: 15px; } }
     .stats-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 1.5rem; }
     @media (max-width: 480px) { .result-action-row { flex-direction: column; } .result-action-row .btn-primary, .result-action-row .btn-outline { width: 100%; justify-content: center; } }
@@ -592,6 +606,7 @@
     <div class="stats-grid" style="grid-template-columns:1fr;">
       <div class="stat-card"><div class="val" id="res-time"></div><div class="lbl">かかった時間</div></div>
     </div>
+    <div id="res-subjects"></div>
     <div class="action-row result-action-row">
       <button class="btn-primary" onclick="showHome()"><i class="ti ti-home"></i>ホームへ戻る</button>
       <button class="btn-outline" onclick="startQuiz()"><i class="ti ti-refresh"></i>もう一度</button>
@@ -644,7 +659,7 @@
           <div class="guide-step-num" style="background:#1a3a5c">✍</div>
           <div class="guide-step-body">
             <div class="guide-step-title"><span class="guide-badge navy">本番モード</span></div>
-            <div class="guide-step-desc">国家試験と同じ科目・問題数配分（計180問）で出題されます。科目順も本番と同じです。本番モードは過去10年分から、全回本番モードは第1〜34回すべてから出題されます（第1〜24回は解説がありません）。</div>
+            <div class="guide-step-desc">国家試験と同じ科目・問題数配分（計180問）で出題されます。科目順も本番と同じです。本番モードは過去10年分から、全回本番モードは第1〜34回すべてから出題されます（第1〜24回は解説がありません）。どちらも問題の選出は完全ランダムです。結果画面では分野別成績（正答率バー付き）が確認できます。</div>
           </div>
         </div>
         <div class="guide-step">
@@ -2080,7 +2095,7 @@ function toggleTheme() {
 }
 
 // ===== 更新履歴モーダル =====
-const APP_VERSION = 'v6.6';
+const APP_VERSION = 'v6.7';
 
 function checkVersionAndShowChangelog() {
   const lastSeen = localStorage.getItem('acupuncture_last_version');
@@ -2167,6 +2182,12 @@ function showChangelog(isAuto) {
     item66.className = 'changelog-item changelog-v66';
     item66.innerHTML = '<div class="changelog-version">v6.6 <span>2026年</span></div><ul><li>科目を選んで演習で出題範囲を選べるよう追加（過去10年分のみ／第1〜24回も含める／回次を指定。第1〜24回は解説がありません）</li><li>第1〜24回の問題文・選択肢・正解を全問精査して修正し、欠落していた36問を追加（第1〜34回・全5,560問）。選択肢の順序も原典に合わせました</li><li>法令・制度の改正などで現在は正解が変わっている可能性がある問題には問題文末尾に「※」を付け、出題当時の正解で採点するよう明記</li><li>第1〜34回すべてから180問を引く「全回本番モード」を追加（本番モードは過去10年分のまま）</li><li>臨床医学各論・東洋医学臨床論の症例形式の問題の表示を「次の症例に答えよ。／症例／問い」の形に統一（問いの指示はそのまま残します）</li></ul>';
     body56.insertBefore(item66, body56.firstChild);
+  }
+  if (body56 && !body56.querySelector('.changelog-v67')) {
+    const item67 = document.createElement('div');
+    item67.className = 'changelog-item changelog-v67';
+    item67.innerHTML = '<div class="changelog-version">v6.7 <span>2026年</span></div><ul><li>結果画面に分野別成績を追加（専門基礎分野・専門分野に分け、正答率バー付き。合格ライン60%未満はオレンジ表示。総合問題は臨床医学各論・東洋医学臨床論に含めて集計）</li></ul>';
+    body56.insertBefore(item67, body56.firstChild);
   }
   const modal = document.getElementById('modal-overlay');
   modal.classList.remove('hidden');
@@ -2760,6 +2781,41 @@ function nextQuestion() {
   }
 }
 
+function renderSubjectTable() {
+  const box = document.getElementById('res-subjects');
+  if (!box) return;
+  const agg = {};
+  quizSet.forEach((q, i) => {
+    const s = q.subject;
+    if (!agg[s]) agg[s] = { total: 0, ok: 0 };
+    agg[s].total++;
+    if (answerHistory[i] && answerHistory[i].isCorrect) agg[s].ok++;
+  });
+  const subjects = SUBJECT_ORDER.filter(s => agg[s]);
+  if (subjects.length < 2) { box.innerHTML = ''; return; }
+  const groups = [
+    ['専門基礎分野', SUBJECT_ORDER.slice(0, 9)],
+    ['専門分野', SUBJECT_ORDER.slice(9)],
+  ];
+  let html = '<div class="subj-table"><div class="subj-table-title">分野別成績</div>'
+    + '<div class="subj-table-note">バーの縦線は合格ライン60%。60%未満はオレンジで表示します（総合問題は臨床医学各論・東洋医学臨床論に含みます）。</div>';
+  for (const [gname, list] of groups) {
+    const rows = list.filter(s => agg[s]);
+    if (!rows.length) continue;
+    html += '<div class="subj-group">' + gname + '</div>';
+    for (const s of rows) {
+      const a = agg[s];
+      const pct = Math.round((a.ok / a.total) * 100);
+      const low = pct < 60;
+      html += '<div class="subj-row"><div>' + s + '</div>'
+        + '<div class="subj-bar"><div class="subj-bar-fill' + (low ? ' low' : '') + '" style="width:' + pct + '%"></div><div class="subj-bar-line"></div></div>'
+        + '<div class="subj-score' + (low ? ' low' : '') + '">' + pct + '%　' + a.ok + '/' + a.total + '</div></div>';
+    }
+  }
+  html += '</div>';
+  box.innerHTML = html;
+}
+
 function showResult() {
   const pct = Math.round((correct / quizSet.length) * 100);
   const elapsed = Math.floor((Date.now() - startTime) / 1000);
@@ -2784,6 +2840,7 @@ function showResult() {
   const grades = [[90,'優秀！合格圏内です'],[70,'良好。あと少しで合格ラインです'],[50,'もう少し頑張りましょう'],[0,'基礎から見直しましょう']];
   document.getElementById('res-grade').textContent = grades.find(([t]) => pct >= t)[1];
   document.getElementById('progress-bar').style.width = '100%';
+  renderSubjectTable();
   showScreen('result');
   updateStatsBanner();
   updateWeakDesc();
