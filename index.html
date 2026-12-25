@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- v6.7 build alignment padding xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -->
+<!-- v6.8 build alignment padding xxxxxxxxxxxxxxx -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -612,7 +612,7 @@
       <button class="btn-outline" onclick="startQuiz()"><i class="ti ti-refresh"></i>もう一度</button>
     </div>
   </div>
-<div class="footer">鍼灸国家試験過去問（第1〜34回）・ メイン1720問 ＋ 回次別3840問 ・ 14科目</div>
+<div class="footer">鍼灸国家試験過去問（第1〜34回）・ メイン1720問 ＋ 回次別3840問 ・ 14科目<br>出典：公益財団法人東洋療法研修試験財団が公表した、はり師・きゅう師国家試験の過去問題（第1回〜第34回）。解説は作成者による独自のもので、財団の公式見解ではありません。</div>
 </div>
 <!-- 使い方モーダル -->
 <div id="modal-guide" class="modal-overlay hidden" onclick="closeGuide()">
@@ -2095,7 +2095,7 @@ function toggleTheme() {
 }
 
 // ===== 更新履歴モーダル =====
-const APP_VERSION = 'v6.7';
+const APP_VERSION = 'v6.8';
 
 function checkVersionAndShowChangelog() {
   const lastSeen = localStorage.getItem('acupuncture_last_version');
@@ -2188,6 +2188,12 @@ function showChangelog(isAuto) {
     item67.className = 'changelog-item changelog-v67';
     item67.innerHTML = '<div class="changelog-version">v6.7 <span>2026年</span></div><ul><li>結果画面に分野別成績を追加（専門基礎分野・専門分野に分け、正答率バー付き。合格ライン60%未満はオレンジ表示。総合問題は臨床医学各論・東洋医学臨床論に含めて集計）</li></ul>';
     body56.insertBefore(item67, body56.firstChild);
+  }
+  if (body56 && !body56.querySelector('.changelog-v68')) {
+    const item68 = document.createElement('div');
+    item68.className = 'changelog-item changelog-v68';
+    item68.innerHTML = '<div class="changelog-version">v6.8 <span>2026年</span></div><ul><li>過去問題の引用元（公益財団法人東洋療法研修試験財団）を画面下部に表示</li></ul>';
+    body56.insertBefore(item68, body56.firstChild);
   }
   const modal = document.getElementById('modal-overlay');
   modal.classList.remove('hidden');
